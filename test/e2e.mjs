@@ -20,7 +20,7 @@ const ROOT = path.resolve(__dirname, "..");
 function validateServerJson() {
   const raw = fs.readFileSync(path.join(ROOT, "server.json"), "utf8");
   const manifest = JSON.parse(raw);
-  assert.equal(manifest.name, "com.tivrin/mcp");
+  assert.equal(manifest.name, "io.github.Tivrin/tivrin-mcp-server");
   assert.ok(manifest.description.length > 0 && manifest.description.length <= 100, "description must be 1..100 chars");
   assert.match(manifest.version, /^\d+\.\d+\.\d+/);
   assert.ok(Array.isArray(manifest.remotes) && manifest.remotes.length === 2);
