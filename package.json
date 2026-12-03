@@ -1,0 +1,51 @@
+{
+  "name": "@tivrin/mcp-server",
+  "version": "1.1.0",
+  "description": "Official Tivrin MCP Server — AI job search, stated-pay benchmarks, resume fit scoring, and 1-click apply across 490,000+ open jobs.",
+  "mcpName": "com.tivrin/mcp",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://tivrin.com/connector",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tivrin/tivrin-mcp-server.git"
+  },
+  "bugs": {
+    "url": "https://github.com/tivrin/tivrin-mcp-server/issues"
+  },
+  "author": {
+    "name": "Tivrin",
+    "email": "team@tivrin.com",
+    "url": "https://tivrin.com"
+  },
+  "bin": {
+    "tivrin-mcp": "./bin/tivrin-mcp.mjs"
+  },
+  "files": [
+    "bin/",
+    "server.json",
+    "smithery.yaml",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node bin/tivrin-mcp.mjs",
+    "test": "node test/e2e.mjs"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "tivrin",
+    "ai-agents",
+    "job-search",
+    "careers",
+    "hiring",
+    "salary",
+    "claude",
+    "chatgpt",
+    "cursor"
+  ]
+}

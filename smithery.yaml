@@ -1,0 +1,28 @@
+# Smithery configuration file: https://smithery.ai/docs/config#smitheryyaml
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      endpoint:
+        type: string
+        title: Tivrin MCP Endpoint
+        description: Tivrin Streamable HTTP MCP endpoint URL (defaults to the instant no-auth public endpoint).
+        default: https://tivrin.com/mcp/public
+      accessToken:
+        type: string
+        title: OAuth Access Token (Optional)
+        description: Optional Tivrin OAuth 2.1 bearer token for personal matches, resume fit, cover letters, and tracker tools on https://tivrin.com/mcp.
+  commandFunction: |-
+    (config) => {
+      const env = {};
+      if (config.endpoint) env.TIVRIN_MCP_URL = config.endpoint;
+      if (config.accessToken) env.TIVRIN_ACCESS_TOKEN = config.accessToken;
+      return {
+        command: "node",
+        args: ["bin/tivrin-mcp.mjs"],
+        env,
+      };
+    }
+  exampleConfig:
+    endpoint: https://tivrin.com/mcp/public
