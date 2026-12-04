@@ -1,4 +1,5 @@
 <div align="center">
+[![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/tivrin/tivrin-mcp-server)
 
 <a href="https://tivrin.com/connector">
   <picture>
