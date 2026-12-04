@@ -1,8 +1,8 @@
 {
-  "name": "@tivrin/mcp-server",
-  "version": "1.1.0",
-  "description": "Official Tivrin MCP Server — AI job search, stated-pay benchmarks, resume fit scoring, and 1-click apply across 490,000+ open jobs.",
-  "mcpName": "com.tivrin/mcp",
+  "name": "tivrin-mcp",
+  "version": "1.2.0",
+  "description": "Official Tivrin MCP CLI, stdio-to-HTTP bridge & client configurator — connect Claude Desktop, Cursor, Windsurf, VS Code, Cline & Zed to 600,000+ open roles, stated-pay benchmarks & 1-click apply.",
+  "mcpName": "io.github.Tivrin/tivrin-mcp-server",
   "type": "module",
   "license": "MIT",
   "homepage": "https://tivrin.com/connector",
@@ -23,6 +23,7 @@
   },
   "files": [
     "bin/",
+    "integrations/",
     "server.json",
     "smithery.yaml",
     "README.md",
@@ -33,6 +34,7 @@
   },
   "scripts": {
     "start": "node bin/tivrin-mcp.mjs",
+    "doctor": "node bin/tivrin-mcp.mjs doctor",
     "test": "node test/e2e.mjs"
   },
   "keywords": [
@@ -45,7 +47,12 @@
     "hiring",
     "salary",
     "claude",
+    "claude-desktop",
     "chatgpt",
-    "cursor"
+    "cursor",
+    "windsurf",
+    "vscode",
+    "cline",
+    "zed"
   ]
 }

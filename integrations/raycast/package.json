@@ -1,0 +1,36 @@
+{
+  "$schema": "https://www.raycast.com/schemas/extension.json",
+  "name": "tivrin-jobs",
+  "title": "Tivrin Job Search & Salaries",
+  "description": "Search 600,000+ live verified jobs across 33,000+ employers and look up employer-stated salaries directly from Raycast via Tivrin MCP.",
+  "icon": "command-icon.png",
+  "author": "tivrin",
+  "categories": ["Productivity", "Developer Tools"],
+  "license": "MIT",
+  "commands": [
+    {
+      "name": "search-jobs",
+      "title": "Search Live Jobs on Tivrin",
+      "description": "Search Global Remote, US, UK, UAE/GCC & India direct career-site roles",
+      "mode": "view"
+    },
+    {
+      "name": "salary-benchmark",
+      "title": "Check Stated Salary Benchmark",
+      "description": "Look up live employer-stated median and P25-P75 compensation by role and market",
+      "mode": "view"
+    }
+  ],
+  "dependencies": {
+    "@raycast/api": "^1.85.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^18.3.0",
+    "typescript": "^5.6.0"
+  },
+  "scripts": {
+    "build": "ray build -e dist",
+    "dev": "ray develop"
+  }
+}

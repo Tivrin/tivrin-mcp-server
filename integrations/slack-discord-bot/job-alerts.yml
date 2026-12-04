@@ -1,0 +1,23 @@
+name: Daily Tivrin Job Alerts (Slack / Discord)
+
+on:
+  schedule:
+    - cron: "0 9 * * 1-5"
+  workflow_dispatch:
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Send Tivrin Verified Job Alerts
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          TIVRIN_COUNTRY: REMOTE
+          TIVRIN_FIELD: software
+          TIVRIN_LIMIT: "8"
+        run: node integrations/slack-discord-bot/bot.mjs

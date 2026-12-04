@@ -12,12 +12,12 @@
 
 **Apply to any job in 1 click. Never fill out a career portal again.**
 
-Official [Model Context Protocol (MCP)](https://modelcontextprotocol.io) server for [**Tivrin: AI Job Search & Hiring**](https://tivrin.com) — connect **Claude, ChatGPT, Cursor, Windsurf, VS Code Copilot, and Gemini CLI** directly to **490,000+ live open job postings across 36,000+ employers** (Global Remote, UAE/GCC, India, US, UK, Europe & Singapore), live stated-pay benchmarks, resume fit scoring, grounded cover letters, and hiring workflows.
+Official [Model Context Protocol (MCP)](https://modelcontextprotocol.io) server, `tivrin-mcp` CLI, and developer integration suite for [**Tivrin: AI Job Search & Hiring**](https://tivrin.com) — connect **Claude, ChatGPT, Cursor, Windsurf, VS Code Copilot, Cline, Zed, and Gemini CLI** directly to **600,000+ open opportunities across 33,000+ employers** (Global Remote, US, UK, Europe, UAE/GCC, Singapore & India), live stated-pay benchmarks, resume fit scoring, grounded cover letters, and hiring workflows.
 
 <p>
   <a href="https://github.com/tivrin/tivrin-mcp-server/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/tivrin/tivrin-mcp-server/ci.yml?label=E2E%20Verified&style=for-the-badge" alt="CI Status" /></a>
   <a href="https://tivrin.com/connector"><img src="https://img.shields.io/badge/Transport-Streamable_HTTP-111111?style=for-the-badge&logoColor=FACC15" alt="Streamable HTTP" /></a>
-  <a href="https://tivrin.com/.well-known/mcp/server-card.json"><img src="https://img.shields.io/badge/MCP-v1.1.0-111111?style=for-the-badge&color=FACC15" alt="MCP v1.1.0" /></a>
+  <a href="https://tivrin.com/.well-known/mcp/server-card.json"><img src="https://img.shields.io/badge/MCP-v1.2.0-111111?style=for-the-badge&color=FACC15" alt="MCP v1.2.0" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-16a34a?style=for-the-badge" alt="MIT License" /></a>
 </p>
 
@@ -186,23 +186,42 @@ Signing in with OAuth 2.1 unlocks personalized candidate and recruiter tools:
 
 ---
 
-## Local `stdio` Proxy CLI (Zero Dependencies)
+## `tivrin-mcp` CLI Bridge, Client Auto-Configurator & Integrations
 
-For MCP hosts that only support `stdio` servers (Node.js 20+ required, zero external npm dependencies):
+Zero external npm dependencies — requires Node.js 20+:
 
 ```bash
-git clone https://github.com/tivrin/tivrin-mcp-server.git
-cd tivrin-mcp-server
+# 1-command client config generator (supports claude-desktop, cursor, windsurf, vscode, cline, zed, claude-code, gemini)
+npx tivrin-mcp init cursor --write
+npx tivrin-mcp init claude-desktop --public --write
+npx tivrin-mcp init cline --dry-run
+npx tivrin-mcp init zed --dry-run
 
-# Connect to instant public endpoint (https://tivrin.com/mcp/public)
-node bin/tivrin-mcp.mjs
+# Live endpoint health & latency check
+npx tivrin-mcp doctor
 
-# Or pass an OAuth 2.1 access token for https://tivrin.com/mcp
-node bin/tivrin-mcp.mjs --url https://tivrin.com/mcp --token "$TIVRIN_ACCESS_TOKEN"
+# Quick terminal search & stated-salary lookup
+npx tivrin-mcp search "AI Engineer" --country REMOTE --limit 5
+npx tivrin-mcp salary software --country US
 
-# Run the live end-to-end verification suite
-npm test
+# Start stdio-to-Streamable-HTTP bridge directly
+npx tivrin-mcp
+npx tivrin-mcp --url https://tivrin.com/mcp --token "$TIVRIN_ACCESS_TOKEN"
 ```
+
+### Ready-to-Use Developer Integration Templates (`integrations/`)
+
+| Integration | Path | Description |
+| :--- | :--- | :--- |
+| **n8n Workflow** | [`integrations/n8n/tivrin-daily-job-alerts-workflow.json`](integrations/n8n/tivrin-daily-job-alerts-workflow.json) | Importable n8n workflow fetching daily verified jobs from Tivrin MCP into Slack, Discord, or Telegram. |
+| **Raycast Extension** | [`integrations/raycast/`](integrations/raycast/README.md) | Live Raycast commands for searching 600,000+ open roles and checking employer-stated salary benchmarks. |
+| **VS Code Copilot** | [`integrations/vscode/`](integrations/vscode/README.md) | Drop-in `.vscode/mcp.json` configuration for GitHub Copilot Agent Mode. |
+| **Slack & Discord Alert Bot** | [`integrations/slack-discord-bot/`](integrations/slack-discord-bot/README.md) | Zero-dependency Node 20+ webhook bot + GitHub Actions workflow (`node bot.mjs --dry-run`). |
+
+### Cline & Zed Setup
+
+- **Cline**: Run `npx tivrin-mcp init cline --write` (writes `cline_mcp_settings.json`).
+- **Zed**: Run `npx tivrin-mcp init zed --write` (adds `context_servers.tivrin` in `~/.config/zed/settings.json`).
 
 ---
 
@@ -222,8 +241,7 @@ Tivrin publishes standard discovery manifests for AI assistants, registries, and
 ## Security & Privacy
 
 - **OAuth 2.1 with PKCE (`S256`)**, dynamic client registration, and client ID metadata document support.
-- **Granular consent scopes**: `jobs:read`, `profile:read`, `profile:write`, `applications:write`, `kit:read`, `hire:write` — review or untick optional scopes on the Tivrin consent screen, and revoke access anytime under **Account → Connected apps**.
-- **Explicit human control**: Write actions require your explicit request and confirmation in chat, and applications are always completed transparently through verified apply links or your Chrome Copilot queue.
+- **Granular consent scopes**: `jobs:read`, `profile:read`, `profile:write`, `applications:write`, `kit:read`, `hire:write` — review or adjust optional scopes on the Tivrin consent screen, and revoke access anytime under **Account → Connected apps**.
 - **Privacy by design**: Personal contact details of other users are protected, and chat transcripts are handled solely by your AI host. Full details: [Privacy Policy](https://tivrin.com/privacy) · [Terms](https://tivrin.com/terms) · [Trust & Safety](https://tivrin.com/trust).
 
 ---
@@ -232,7 +250,7 @@ Tivrin publishes standard discovery manifests for AI assistants, registries, and
 
 - **Documentation**: [tivrin.com/connector](https://tivrin.com/connector)
 - **Support**: [support@tivrin.com](mailto:support@tivrin.com) · **Engineering**: [team@tivrin.com](mailto:team@tivrin.com)
-- **More from Tivrin**: [India Fresher & Off-Campus Jobs 2026](https://github.com/tivrin/india-fresher-off-campus-jobs-2026) · [Global Remote & UAE/GCC Jobs 2026](https://github.com/tivrin/global-remote-jobs-2026) · [Awesome AI Job Search](https://github.com/tivrin/awesome-ai-job-search)
+- **Tivrin Open-Source Ecosystem**: [AI & ML Jobs 2026](https://github.com/tivrin/ai-ml-engineering-jobs-2026) · [Global Remote & UAE/GCC Jobs 2026](https://github.com/tivrin/global-remote-jobs-2026) · [Tech & Finance Internships 2026](https://github.com/tivrin/tech-internships-2026) · [Gulf & Dubai Jobs 2026](https://github.com/tivrin/gulf-uae-dubai-jobs-2026) · [Finance, Audit & Consulting Jobs 2026](https://github.com/tivrin/finance-ca-consulting-jobs-2026) · [India Fresher & Off-Campus Jobs 2026](https://github.com/tivrin/india-fresher-off-campus-jobs-2026) · [Global Salary Benchmarks 2026](https://github.com/tivrin/global-salary-benchmarks-2026) · [Awesome AI Job Search](https://github.com/tivrin/awesome-ai-job-search)
 
 ## License
 
