@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * tivrin-mcp v1.3.0 — Official Tivrin MCP CLI, stdio-to-Streamable-HTTP bridge,
+ * tivrin-mcp v1.3.1 — Official Tivrin MCP CLI, stdio-to-Streamable-HTTP bridge,
  * and 1-command client configurator for Claude Desktop, Cursor, Windsurf,
  * VS Code, Cline, Zed, Claude Code, and Gemini CLI.
  *
@@ -10,7 +10,7 @@
  *   npx tivrin-mcp                                   # Start stdio-to-HTTP MCP proxy (default)
  *   npx tivrin-mcp --url https://tivrin.com/mcp --token <oauth-token>
  *   npx tivrin-mcp init <client> [--public] [--write] [--dry-run]
- *   npx tivrin-mcp doctor                            # Verify live MCP endpoints & 7 public tools
+ *   npx tivrin-mcp doctor                            # Verify live MCP endpoints & 9 public tools
  *   npx tivrin-mcp search <query> [--country REMOTE] [--limit 5]
  *   npx tivrin-mcp salary <role> [--country US]
  *   npx tivrin-mcp demand <role> [--country US] [--location "New York"] [--skills "TypeScript"]
@@ -21,7 +21,7 @@ import os from "node:os";
 import path from "node:path";
 import readline from "node:readline";
 
-const VERSION = "1.3.0";
+const VERSION = "1.3.1";
 const DEFAULT_PUBLIC_URL = "https://tivrin.com/mcp/public";
 const DEFAULT_AUTH_URL = "https://tivrin.com/mcp";
 const SERVER_CARD_URL = "https://tivrin.com/.well-known/mcp/server-card.json";
@@ -33,6 +33,8 @@ const EXPECTED_PUBLIC_TOOLS = [
   "get_market_salary_guide",
   "preview_candidate_demand",
   "draft_job_post_link",
+  "sample_vetted_candidates",
+  "generate_blind_shortlist_link",
 ];
 
 const SUPPORTED_CLIENTS = [
@@ -54,7 +56,7 @@ function printHelp() {
       "Usage:",
       "  tivrin-mcp [--url <endpoint>] [--token <bearer-token>]   Start stdio-to-HTTP MCP proxy",
       "  tivrin-mcp init <client> [--public] [--write] [--dry-run] Generate or install client MCP config",
-      "  tivrin-mcp doctor                                        Verify live Tivrin MCP connectivity & 7 public tools",
+      "  tivrin-mcp doctor                                        Verify live Tivrin MCP connectivity & 9 public tools",
       "  tivrin-mcp search <query> [--country <code>] [--limit N] Quick live job search in terminal",
       "  tivrin-mcp salary <role> [--country <code>] [--city C]   Quick stated-pay benchmark lookup",
       "  tivrin-mcp demand <role> [--country <code>] [--location L] [--skills S] Preview aggregate verified talent availability",
@@ -305,7 +307,7 @@ async function handleDoctor() {
   const missingTools = EXPECTED_PUBLIC_TOOLS.filter((name) => !tools.includes(name));
   checks.push({
     check: "Public Tools Discovery",
-    ok: tools.length >= 7 && missingTools.length === 0,
+    ok: tools.length >= 9 && missingTools.length === 0,
     tools,
     ...(missingTools.length ? { missingTools } : {}),
     ms: Date.now() - t2,

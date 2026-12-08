@@ -1,11 +1,12 @@
 #!/usr/bin/env node
 /**
- * End-to-end verification suite for tivrin-mcp (v1.3.0):
+ * End-to-end verification suite for tivrin-mcp (v1.3.1):
  * 1. Validates server.json against official MCP Registry constraints.
- * 2. Tests CLI subcommands: init (all 8 clients), doctor (7 tools), search, salary, demand.
+ * 2. Tests CLI subcommands: init (all 8 clients), doctor (9 tools), search, salary, demand.
  * 3. Spawns bin/tivrin-mcp.mjs over stdio and verifies live JSON-RPC calls across all
- *    7 public tools (initialize, tools/list, list_fields, search_jobs, get_job,
- *    salary_for_role, get_market_salary_guide, preview_candidate_demand, draft_job_post_link)
+ *    9 public tools (initialize, tools/list, list_fields, search_jobs, get_job,
+ *    salary_for_role, get_market_salary_guide, preview_candidate_demand, draft_job_post_link,
+ *    sample_vetted_candidates, generate_blind_shortlist_link)
  *    against https://tivrin.com/mcp/public with 0% PII leakage.
  * 4. Validates n8n workflow JSON, Raycast/VS Code templates, and runs
  *    Slack/Discord bot --dry-run live.
@@ -67,13 +68,20 @@ function assertZeroPii(payload, label) {
   assert.equal(payload?.profiles, undefined, `${label} must not expose raw profile arrays`);
 }
 
+function assertZeroBlindPii(cards, label) {
+  const scrubbed = JSON.stringify(cards).replace(/\btp_[0-9a-f]{12}\b/gi, "tp_opaque");
+  assert.ok(!/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i.test(scrubbed), `${label} must contain 0 emails/PII`);
+  assert.ok(!/\b(?:\+?\d[\d\s-]{8,14}\d)\b/.test(scrubbed), `${label} must contain 0 phone numbers`);
+  assert.ok(!/https?:\/\/|linkedin\.com/i.test(scrubbed), `${label} must contain 0 URLs or social handles`);
+}
+
 function testCliLiveCommands() {
   const docOut = execFileSync(process.execPath, [BIN, "doctor"], { encoding: "utf8" });
   const doc = JSON.parse(docOut);
   assert.equal(doc.ok, true, "tivrin-mcp doctor must pass");
-  assert.equal(doc.version, "1.3.0", "doctor version must match 1.3.0");
+  assert.equal(doc.version, "1.3.1", "doctor version must match 1.3.1");
   const toolsCheck = doc.checks.find((c) => c.check === "Public Tools Discovery");
-  assert.ok(toolsCheck && toolsCheck.tools.length >= 7, "doctor must verify >= 7 public tools");
+  assert.ok(toolsCheck && toolsCheck.tools.length >= 9, "doctor must verify >= 9 public tools");
   console.log(`PASS: tivrin-mcp doctor -> ${doc.checks.length} live checks green (${toolsCheck.tools.length} public tools)`);
 
   const searchOut = execFileSync(process.execPath, [BIN, "search", "software", "--country", "REMOTE", "--limit", "2"], { encoding: "utf8" });
@@ -146,7 +154,7 @@ async function testStdioProxy() {
     const init = await request(1, "initialize", {
       protocolVersion: "2025-03-26",
       capabilities: {},
-      clientInfo: { name: "tivrin-e2e-test", version: "1.3.0" },
+      clientInfo: { name: "tivrin-e2e-test", version: "1.3.1" },
     });
     assert.equal(init.result?.serverInfo?.name, "tivrin");
     assert.ok(init.result?.protocolVersion);
@@ -164,11 +172,13 @@ async function testStdioProxy() {
       "get_market_salary_guide",
       "preview_candidate_demand",
       "draft_job_post_link",
+      "sample_vetted_candidates",
+      "generate_blind_shortlist_link",
     ];
     for (const expected of expectedTools) {
       assert.ok(toolNames.includes(expected), `Missing expected public tool: ${expected}`);
     }
-    assert.ok(toolNames.length >= 7, `Expected >=7 live public tools, got ${toolNames.length}`);
+    assert.ok(toolNames.length >= 9, `Expected >=9 live public tools, got ${toolNames.length}`);
     console.log(`PASS: tools/list -> ${toolNames.length} tools (${toolNames.join(", ")})`);
 
     const fieldsRes = await request(3, "tools/call", { name: "list_fields", arguments: {} });
@@ -213,6 +223,26 @@ async function testStdioProxy() {
     assert.ok(draftData?.brief && draftData?.post_url && draftData?.hire_post_url && draftData?.whatsapp_post_url, "Expected structured brief and publish links");
     assertZeroPii(draftRes.result, "stdio draft_job_post_link");
     console.log(`PASS: draft_job_post_link -> ${draftData.hire_post_url}`);
+
+    const sampleRes = await request(10, "tools/call", {
+      name: "sample_vetted_candidates",
+      arguments: { role: "Backend Engineer", notice_max_days: 30, limit: 5 },
+    });
+    const sampleData = sampleRes.result?.structuredContent;
+    assert.equal(sampleData?.min_exact_match_display, 25, "Expected min_exact_match_display = 25");
+    assert.ok(Array.isArray(sampleData?.candidates), "Expected candidates array");
+    assertZeroBlindPii(sampleData?.candidates || [], "stdio sample_vetted_candidates");
+    console.log(`PASS: sample_vetted_candidates -> ${sampleData.candidates.length} anonymized cards (0% PII)`);
+
+    const blindRes = await request(11, "tools/call", {
+      name: "generate_blind_shortlist_link",
+      arguments: { role_prompt: "Senior Backend Engineer TypeScript PostgreSQL", notice_max_days: 30 },
+    });
+    const blindData = blindRes.result?.structuredContent;
+    assert.ok(blindData?.token && blindData?.share_url?.includes("/hire/share/"), "Expected 72h blind shortlist share_url");
+    assert.ok(Array.isArray(blindData?.cards), "Expected blind shortlist cards array");
+    assertZeroBlindPii(blindData?.cards || [], "stdio generate_blind_shortlist_link");
+    console.log(`PASS: generate_blind_shortlist_link -> ${blindData.share_url} (${blindData.cards.length} cards, 0% PII)`);
   } finally {
     child.stdin.end();
     child.kill("SIGTERM");
