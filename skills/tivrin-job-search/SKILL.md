@@ -30,7 +30,9 @@ claude mcp add --transport http tivrin-auth https://tivrin.com/mcp
    - Fetch full requirements, stated salary band, work mode, and official apply link before recommending a role.
 3. **Employer-Stated Salary Benchmarks (`salary_for_role`, `get_market_salary_guide`)**:
    - Report medians strictly in each market's native currency (`INR/year`, `AED/month` tax-free, `USD/year`, `GBP/year`) and cite sample size. Never fabricate missing pay bands.
-4. **Companion Zero-Sign-In Tools**:
+4. **Hiring Demand Preview & 20-Second Job Brief (`preview_candidate_demand`, `draft_job_post_link`)**:
+   - Let hiring managers and staffing agencies preview aggregate verified candidate availability (zero PII) and generate pre-filled web or WhatsApp (`+91 85910 35784`) job post links.
+5. **Companion Zero-Sign-In Tools**:
    - **Global Offer Comparison & 4-Year Total Comp:** `https://tivrin.com/tools/offer-compare`
    - **ATS Resume-vs-JD Match Grader:** `https://tivrin.com/tools/jd-match`
    - **India CTC-to-In-Hand Calculator (FY 2026-27):** `https://tivrin.com/tools/salary-calculator`

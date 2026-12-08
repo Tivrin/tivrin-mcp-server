@@ -1,7 +1,7 @@
 <div align="center">
 [![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/tivrin/tivrin-mcp-server)
 
-<a href="https://tivrin.com/connector">
+<a href="https://tivrin.com/go/github">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/tivrin/.github/main/profile/assets/tivrin-logo-white-2400.png" />
     <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/tivrin/.github/main/profile/assets/tivrin-logo-2400.png" />
@@ -13,17 +13,17 @@
 
 **Apply to any job in 1 click. Never fill out a career portal again.**
 
-Official [Model Context Protocol (MCP)](https://modelcontextprotocol.io) server, `tivrin-mcp` CLI, and developer integration suite for [**Tivrin: AI Job Search & Hiring**](https://tivrin.com) — connect **Claude, ChatGPT, Cursor, Windsurf, VS Code Copilot, Cline, Zed, and Gemini CLI** directly to **600,000+ open opportunities across 33,000+ employers** (Global Remote, US, UK, Europe, UAE/GCC, Singapore & India), live stated-pay benchmarks, resume fit scoring, grounded cover letters, and hiring workflows.
+Official [Model Context Protocol (MCP)](https://modelcontextprotocol.io) server, `tivrin-mcp` CLI, and developer integration suite for [**Tivrin: AI Job Search & Hiring**](https://tivrin.com/go/github) — connect **Claude, ChatGPT, Cursor, Windsurf, VS Code Copilot, Cline, Zed, and Gemini CLI** directly to **600,000+ open opportunities across 33,000+ employers** (Global Remote, US, UK, Europe, UAE/GCC, Singapore & India), live stated-pay benchmarks, candidate demand previews, 20-second job brief drafting, resume fit scoring, and hiring workflows.
 
 <p>
   <a href="https://github.com/tivrin/tivrin-mcp-server/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/tivrin/tivrin-mcp-server/ci.yml?label=E2E%20Verified&style=for-the-badge" alt="CI Status" /></a>
   <a href="https://tivrin.com/connector"><img src="https://img.shields.io/badge/Transport-Streamable_HTTP-111111?style=for-the-badge&logoColor=FACC15" alt="Streamable HTTP" /></a>
-  <a href="https://tivrin.com/.well-known/mcp/server-card.json"><img src="https://img.shields.io/badge/MCP-v1.2.0-111111?style=for-the-badge&color=FACC15" alt="MCP v1.2.0" /></a>
+  <a href="https://tivrin.com/.well-known/mcp/server-card.json"><img src="https://img.shields.io/badge/MCP-v1.3.0-111111?style=for-the-badge&color=FACC15" alt="MCP v1.3.0" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-16a34a?style=for-the-badge" alt="MIT License" /></a>
 </p>
 
 <p>
-  <a href="https://tivrin.com">Website</a> ·
+  <a href="https://tivrin.com/go/github">Website</a> ·
   <a href="https://tivrin.com/connector">Connector Docs</a> ·
   <a href="https://chromewebstore.google.com/detail/ai-job-copilot-by-tivrin/lgbahmiopiikenffpkiddgokmfojeljo">Chrome Extension</a> ·
   <a href="https://apps.apple.com/in/app/id6831881624">iOS App</a> ·
@@ -42,7 +42,7 @@ Tivrin runs a stateless, production **Streamable HTTP** MCP server supporting pr
 | Endpoint | URL | Auth | Best For |
 | :--- | :--- | :--- | :--- |
 | **Full Personal & Recruiter MCP** | `https://tivrin.com/mcp` | OAuth 2.1 + PKCE (`S256`) | Personalized resume matches, fit % & shortlist signals, grounded cover letters, outreach notes, saved jobs, 1-click Chrome Copilot queue, application tracker, and recruiter hiring workflows. |
-| **Instant Public MCP** | `https://tivrin.com/mcp/public` | None required (optional OAuth upgrade) | Immediate read-only access to live job search across India, Remote Worldwide, UAE/GCC & global markets, job details, field counts, and stated-pay salary benchmarks. |
+| **Instant Public MCP** | `https://tivrin.com/mcp/public` | None required (optional OAuth upgrade) | Immediate read-only access to **7 live public tools**: job search across India, Remote Worldwide, UAE/GCC & global markets, job details, field counts, stated-pay benchmarks, verified candidate demand previews, and 20-second job post drafting. |
 | **OJCP Job Agent Endpoint** | `https://tivrin.com/mcp?ojcp=1` | Optional | Open Job Context Protocol (`/.well-known/ojcp.json`) integrations. |
 
 ---
@@ -147,7 +147,7 @@ Add to `~/.gemini/settings.json`, restart Gemini CLI, and run `/mcp auth tivrin`
 
 ## Available Tools
 
-### Public Read-Only Tools (`https://tivrin.com/mcp/public` — Zero Sign-In)
+### Public Read-Only Tools (`https://tivrin.com/mcp/public` — Zero Sign-In · 7 Live Tools)
 
 Verified live against `tools/list` on `https://tivrin.com/mcp/public`:
 
@@ -158,6 +158,8 @@ Verified live against `tools/list` on `https://tivrin.com/mcp/public`:
 | **`list_fields`** | List all 32 job fields on Tivrin (software, data science, data analytics, devops, finance, accounting, product, design, mechanical, nursing, operations, and more) with live open counts and filter IDs. | `query` *(optional)* |
 | **`salary_for_role`** | Stated full-time pay median and 25th–75th percentile from live employer postings in each market's native currency (capped at 3 postings per employer for balanced medians). | `role` *(required)*, `city`, `experience_years`, `country`, `visa_sponsored`, `currency` |
 | **`get_market_salary_guide`** | Weekly salary guide by experience band (`fresher`, `1-3`, `3-7`, `7+`), monthly internship stipends, and fresher job share with a canonical citation URL. | `field` *(required)*, `experience`, `city` |
+| **`preview_candidate_demand`** | For hiring managers & staffing agencies: preview aggregate verified candidate availability tier (`availability_tier`, `pool_summary`) for a role, skills, city, or country with zero personal data exposed, plus direct web & WhatsApp posting links. | `role` *(required)*, `skills`, `location`, `country` |
+| **`draft_job_post_link`** | For employers & staffing agencies: turn a role title, location, skills, company name, and pay range into a structured job brief plus instant pre-filled Tivrin web (`/post`, `/hire/post`) and WhatsApp (`+91 85910 35784`) 20-second publish links. | `role_title` *(required)*, `location` *(required)*, `skills`, `company_name`, `pay`, `employment_type` |
 
 ### Signed-In OAuth 2.1 Tools (`https://tivrin.com/mcp`)
 
@@ -178,11 +180,19 @@ Signing in with OAuth 2.1 unlocks personalized candidate and recruiter tools:
 
 ## Example Prompts
 
+### For Job Seekers & Engineers
+
 - *"Search Tivrin for remote software engineering roles open worldwide posted in the last 14 days."*
 - *"What does a senior data engineer earn in Dubai (AE) and Remote Worldwide based on live stated-pay postings on Tivrin?"*
 - *"Check my Tivrin matches, rank the top 5 roles where my resume has the strongest fit, and highlight any missing skills."*
 - *"Get full details for job ID 747402 and draft a concise cover letter grounded strictly in my profile experience."*
 - *"Queue these three Workday and Greenhouse roles for my Tivrin Chrome Copilot and generate an interview prep sheet."*
+
+### For Hiring Managers & Staffing Agencies
+
+- *"Preview verified candidate demand on Tivrin for a Senior Backend Engineer with TypeScript, PostgreSQL, and AWS skills in the US."*
+- *"Draft a structured Tivrin job post brief for a Staff Nurse in Dubai, UAE (Full-time, AED 14,000–18,000/mo) for our staffing agency, and return the instant web and WhatsApp publish links."*
+- *"We're hiring a Chartered Accountant in Mumbai for Acme Advisory — preview candidate availability and generate our 20-second Tivrin hiring link."*
 - *"I'm hiring a founding full-stack engineer — draft the Tivrin job post and show me matching opt-in candidates."*
 
 ---
@@ -198,12 +208,13 @@ npx tivrin-mcp init claude-desktop --public --write
 npx tivrin-mcp init cline --dry-run
 npx tivrin-mcp init zed --dry-run
 
-# Live endpoint health & latency check
+# Live endpoint health, latency & 7 public tools check
 npx tivrin-mcp doctor
 
-# Quick terminal search & stated-salary lookup
+# Quick terminal job search, stated-salary lookup & hiring demand preview
 npx tivrin-mcp search "AI Engineer" --country REMOTE --limit 5
 npx tivrin-mcp salary software --country US
+npx tivrin-mcp demand "Backend Engineer" --country US --skills "TypeScript, PostgreSQL"
 
 # Start stdio-to-Streamable-HTTP bridge directly
 npx tivrin-mcp

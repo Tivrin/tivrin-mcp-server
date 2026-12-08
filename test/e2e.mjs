@@ -1,11 +1,12 @@
 #!/usr/bin/env node
 /**
- * End-to-end verification suite for tivrin-mcp (v1.2.0):
+ * End-to-end verification suite for tivrin-mcp (v1.3.0):
  * 1. Validates server.json against official MCP Registry constraints.
- * 2. Tests CLI subcommands: init (all 8 clients), doctor, search, salary.
- * 3. Spawns bin/tivrin-mcp.mjs over stdio and verifies live JSON-RPC calls
- *    (initialize, tools/list, list_fields, search_jobs, salary_for_role)
- *    against https://tivrin.com/mcp/public.
+ * 2. Tests CLI subcommands: init (all 8 clients), doctor (7 tools), search, salary, demand.
+ * 3. Spawns bin/tivrin-mcp.mjs over stdio and verifies live JSON-RPC calls across all
+ *    7 public tools (initialize, tools/list, list_fields, search_jobs, get_job,
+ *    salary_for_role, get_market_salary_guide, preview_candidate_demand, draft_job_post_link)
+ *    against https://tivrin.com/mcp/public with 0% PII leakage.
  * 4. Validates n8n workflow JSON, Raycast/VS Code templates, and runs
  *    Slack/Discord bot --dry-run live.
  */
@@ -55,11 +56,25 @@ function validateCliInitAndTemplates() {
   console.log("PASS: n8n, VS Code, and Raycast integration templates validated");
 }
 
+function assertZeroPii(payload, label) {
+  const scrubbed = JSON.stringify(payload)
+    .replace(/\+?91[\s-]?85910[\s-]?35784|918591035784/g, "")
+    .replace(/https?:\/\/tivrin\.com\/\S+/g, "")
+    .replace(/https?:\/\/wa\.me\/\S+/g, "");
+  assert.ok(!/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i.test(scrubbed), `${label} must contain 0 emails/PII`);
+  assert.ok(!/\b(?:\+?\d[\d\s-]{8,14}\d)\b/.test(scrubbed), `${label} must contain 0 personal phone numbers`);
+  assert.equal(payload?.candidates, undefined, `${label} must not expose raw candidate arrays`);
+  assert.equal(payload?.profiles, undefined, `${label} must not expose raw profile arrays`);
+}
+
 function testCliLiveCommands() {
   const docOut = execFileSync(process.execPath, [BIN, "doctor"], { encoding: "utf8" });
   const doc = JSON.parse(docOut);
   assert.equal(doc.ok, true, "tivrin-mcp doctor must pass");
-  console.log(`PASS: tivrin-mcp doctor -> ${doc.checks.length} live checks green`);
+  assert.equal(doc.version, "1.3.0", "doctor version must match 1.3.0");
+  const toolsCheck = doc.checks.find((c) => c.check === "Public Tools Discovery");
+  assert.ok(toolsCheck && toolsCheck.tools.length >= 7, "doctor must verify >= 7 public tools");
+  console.log(`PASS: tivrin-mcp doctor -> ${doc.checks.length} live checks green (${toolsCheck.tools.length} public tools)`);
 
   const searchOut = execFileSync(process.execPath, [BIN, "search", "software", "--country", "REMOTE", "--limit", "2"], { encoding: "utf8" });
   assert.ok(searchOut.includes("https://tivrin.com/c/ai/"), "search CLI returned live job links");
@@ -69,6 +84,13 @@ function testCliLiveCommands() {
   const sal = JSON.parse(salOut);
   assert.ok(sal?.figure?.median, "salary CLI returned live stated-pay median");
   console.log(`PASS: tivrin-mcp salary live CLI query -> ${sal.figure.median}`);
+
+  const demandOut = execFileSync(process.execPath, [BIN, "demand", "Backend Engineer", "--country", "US"], { encoding: "utf8" });
+  const demand = JSON.parse(demandOut);
+  assert.ok(demand?.availability_tier, "demand CLI returned live availability_tier");
+  assert.ok(demand?.employers_url === "https://tivrin.com/employers", "demand CLI returned employers_url");
+  assertZeroPii(demand, "tivrin-mcp demand CLI");
+  console.log(`PASS: tivrin-mcp demand live CLI query -> tier=${demand.availability_tier} (0% PII)`);
 
   const botOut = execFileSync(process.execPath, [path.join(ROOT, "integrations/slack-discord-bot/bot.mjs"), "--dry-run"], {
     encoding: "utf8",
@@ -124,7 +146,7 @@ async function testStdioProxy() {
     const init = await request(1, "initialize", {
       protocolVersion: "2025-03-26",
       capabilities: {},
-      clientInfo: { name: "tivrin-e2e-test", version: "1.2.0" },
+      clientInfo: { name: "tivrin-e2e-test", version: "1.3.0" },
     });
     assert.equal(init.result?.serverInfo?.name, "tivrin");
     assert.ok(init.result?.protocolVersion);
@@ -134,9 +156,19 @@ async function testStdioProxy() {
 
     const toolsRes = await request(2, "tools/list", {});
     const toolNames = (toolsRes.result?.tools || []).map((t) => t.name);
-    for (const expected of ["search_jobs", "get_job", "list_fields", "salary_for_role", "get_market_salary_guide"]) {
+    const expectedTools = [
+      "search_jobs",
+      "get_job",
+      "list_fields",
+      "salary_for_role",
+      "get_market_salary_guide",
+      "preview_candidate_demand",
+      "draft_job_post_link",
+    ];
+    for (const expected of expectedTools) {
       assert.ok(toolNames.includes(expected), `Missing expected public tool: ${expected}`);
     }
+    assert.ok(toolNames.length >= 7, `Expected >=7 live public tools, got ${toolNames.length}`);
     console.log(`PASS: tools/list -> ${toolNames.length} tools (${toolNames.join(", ")})`);
 
     const fieldsRes = await request(3, "tools/call", { name: "list_fields", arguments: {} });
@@ -149,9 +181,38 @@ async function testStdioProxy() {
     assert.ok(jobs.length >= 1, "Expected >=1 live remote job");
     console.log(`PASS: search_jobs (REMOTE) -> ${jobs.length} returned (${jobs[0].employer}: ${jobs[0].title})`);
 
-    const salRes = await request(5, "tools/call", { name: "salary_for_role", arguments: { role: "software", country: "US" } });
+    const jobRes = await request(5, "tools/call", { name: "get_job", arguments: { job_id: jobs[0].job_id } });
+    assert.equal(jobRes.result?.structuredContent?.job?.job_id, jobs[0].job_id, "get_job returned matching job_id");
+    assert.ok(jobRes.result?.structuredContent?.how_to_apply?.url, "get_job returned how_to_apply.url");
+    console.log(`PASS: get_job -> #${jobs[0].job_id} (${jobRes.result.structuredContent.how_to_apply.where})`);
+
+    const salRes = await request(6, "tools/call", { name: "salary_for_role", arguments: { role: "software", country: "US" } });
     assert.ok(salRes.result?.structuredContent?.url, "Expected salary_for_role citation url");
     console.log(`PASS: salary_for_role -> ${salRes.result.structuredContent.figure?.median || "ok"}`);
+
+    const guideRes = await request(7, "tools/call", { name: "get_market_salary_guide", arguments: { field: "software" } });
+    assert.ok(guideRes.result?.structuredContent?.url, "Expected get_market_salary_guide citation url");
+    console.log(`PASS: get_market_salary_guide -> ${guideRes.result.structuredContent.url}`);
+
+    const demandRes = await request(8, "tools/call", {
+      name: "preview_candidate_demand",
+      arguments: { role: "Backend Engineer", skills: "TypeScript, PostgreSQL", country: "US" },
+    });
+    const demandData = demandRes.result?.structuredContent;
+    assert.ok(demandData?.availability_tier, "Expected preview_candidate_demand availability_tier");
+    assert.equal(demandData?.employers_url, "https://tivrin.com/employers", "Expected employers_url");
+    assert.ok(demandData?.direct_post_url && demandData?.whatsapp_post_url, "Expected post links");
+    assertZeroPii(demandRes.result, "stdio preview_candidate_demand");
+    console.log(`PASS: preview_candidate_demand -> tier=${demandData.availability_tier}, pool_floor=${demandData.approx_pool_floor} (0% PII)`);
+
+    const draftRes = await request(9, "tools/call", {
+      name: "draft_job_post_link",
+      arguments: { role_title: "Backend Engineer", location: "London, UK", skills: "TypeScript, PostgreSQL" },
+    });
+    const draftData = draftRes.result?.structuredContent;
+    assert.ok(draftData?.brief && draftData?.post_url && draftData?.hire_post_url && draftData?.whatsapp_post_url, "Expected structured brief and publish links");
+    assertZeroPii(draftRes.result, "stdio draft_job_post_link");
+    console.log(`PASS: draft_job_post_link -> ${draftData.hire_post_url}`);
   } finally {
     child.stdin.end();
     child.kill("SIGTERM");
