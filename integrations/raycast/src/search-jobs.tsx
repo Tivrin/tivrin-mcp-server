@@ -60,7 +60,7 @@ export default function SearchJobsCommand() {
       isLoading={loading}
       searchText={query}
       onSearchTextChange={setQuery}
-      searchBarPlaceholder="Search 600,000+ live verified roles (e.g. AI Engineer, FP&A)..."
+      searchBarPlaceholder="Search 465,000+ live verified roles (e.g. AI Engineer, FP&A)..."
       searchBarAccessory={
         <List.Dropdown tooltip="Market" value={country} onChange={setCountry}>
           <List.Dropdown.Item title="Remote Worldwide" value="REMOTE" />

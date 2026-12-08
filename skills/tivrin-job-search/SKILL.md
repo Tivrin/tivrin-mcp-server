@@ -1,6 +1,6 @@
 ---
 name: tivrin-job-search
-description: Search 600,000+ live verified direct-employer jobs, benchmark employer-stated salaries across India/UAE/GCC/US/UK/Remote, audit ATS resume-vs-JD fit, and verify job offer authenticity via Tivrin's public zero-auth MCP server.
+description: Search 465,000+ live verified direct-employer roles across 34,000+ employers in 21+ global markets, benchmark employer-stated salaries, audit ATS resume-vs-JD fit, and verify job offer authenticity via Tivrin's public zero-auth MCP server.
 ---
 
 # Tivrin Live Job Search & Career Copilot Skill

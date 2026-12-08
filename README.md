@@ -13,7 +13,7 @@
 
 **Apply to any job in 1 click. Never fill out a career portal again.**
 
-Official [Model Context Protocol (MCP)](https://modelcontextprotocol.io) server, `tivrin-mcp` CLI, and developer integration suite for [**Tivrin: AI Job Search & Hiring**](https://tivrin.com/go/github) — connect **Claude, ChatGPT, Cursor, Windsurf, VS Code Copilot, Cline, Zed, and Gemini CLI** directly to **600,000+ open opportunities across 33,000+ employers** (Global Remote, US, UK, Europe, UAE/GCC, Singapore & India), live stated-pay benchmarks, candidate demand previews, 20-second job brief drafting, resume fit scoring, and hiring workflows.
+Official [Model Context Protocol (MCP)](https://modelcontextprotocol.io) server, `tivrin-mcp` CLI, and developer integration suite for [**Tivrin: AI Job Search & Hiring**](https://tivrin.com) — connect **Claude, ChatGPT, Cursor, Windsurf, VS Code Copilot, Cline, Zed, and Gemini CLI** directly to **465,000+ open roles across 34,000+ employers in 21+ global markets** (Global Remote, US, UK, Europe, UAE/GCC, Singapore & India), live stated-pay benchmarks, candidate demand previews, 20-second job brief drafting, resume fit scoring, and hiring workflows.
 
 <p>
   <a href="https://github.com/tivrin/tivrin-mcp-server/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/tivrin/tivrin-mcp-server/ci.yml?label=E2E%20Verified&style=for-the-badge" alt="CI Status" /></a>
@@ -24,11 +24,12 @@ Official [Model Context Protocol (MCP)](https://modelcontextprotocol.io) server,
 </p>
 
 <p>
-  <a href="https://tivrin.com/go/github">Website</a> ·
+  <a href="https://tivrin.com">Website</a> ·
+  <a href="https://tivrin.com/mcp/public">Public MCP Endpoint</a> ·
   <a href="https://tivrin.com/connector">Connector Docs</a> ·
-  <a href="https://chromewebstore.google.com/detail/ai-job-copilot-by-tivrin/lgbahmiopiikenffpkiddgokmfojeljo">Chrome Extension</a> ·
-  <a href="https://apps.apple.com/in/app/id6831881624">iOS App</a> ·
-  <a href="https://play.google.com/store/apps/details?id=com.highlisted.app">Android App</a> ·
+  <a href="https://tivrin.com/extension">Browser Extension</a> ·
+  <a href="https://tivrin.com/download">Download Apps</a> ·
+  <a href="https://tivrin.com/reports/hiring-pulse-2026">2026 Hiring Pulse</a> ·
   <a href="https://t.me/tivrinjobs">Telegram</a>
 </p>
 
@@ -227,7 +228,7 @@ npx tivrin-mcp --url https://tivrin.com/mcp --token "$TIVRIN_ACCESS_TOKEN"
 | Integration | Path | Description |
 | :--- | :--- | :--- |
 | **n8n Workflow** | [`integrations/n8n/tivrin-daily-job-alerts-workflow.json`](integrations/n8n/tivrin-daily-job-alerts-workflow.json) | Importable n8n workflow fetching daily verified jobs from Tivrin MCP into Slack, Discord, or Telegram. |
-| **Raycast Extension** | [`integrations/raycast/`](integrations/raycast/README.md) | Live Raycast commands for searching 600,000+ open roles and checking employer-stated salary benchmarks. |
+| **Raycast Extension** | [`integrations/raycast/`](integrations/raycast/README.md) | Live Raycast commands for searching 465,000+ open roles across 34,000+ employers and checking stated salary benchmarks. |
 | **VS Code Copilot** | [`integrations/vscode/`](integrations/vscode/README.md) | Drop-in `.vscode/mcp.json` configuration for GitHub Copilot Agent Mode. |
 | **Slack & Discord Alert Bot** | [`integrations/slack-discord-bot/`](integrations/slack-discord-bot/README.md) | Zero-dependency Node 20+ webhook bot + GitHub Actions workflow (`node bot.mjs --dry-run`). |
 
@@ -272,7 +273,8 @@ Visit the [Tivrin MCP Server listing on Glama](https://glama.ai/mcp/servers/Tivr
 
 ## Support & Community
 
-- **Documentation**: [tivrin.com/connector](https://tivrin.com/connector)
+- **Documentation**: [tivrin.com/connector](https://tivrin.com/connector) · **Public MCP**: [tivrin.com/mcp/public](https://tivrin.com/mcp/public) · **2026 Hiring Pulse**: [tivrin.com/reports/hiring-pulse-2026](https://tivrin.com/reports/hiring-pulse-2026)
+- **Apps & Extension**: [tivrin.com/download](https://tivrin.com/download) · [Chrome, Edge, Firefox & Opera Extension](https://tivrin.com/extension) · [iOS App](https://apps.apple.com/in/app/id6831881624) · [Android App](https://play.google.com/store/apps/details?id=com.highlisted.app)
 - **Glama Listing**: [glama.ai/mcp/servers/Tivrin/tivrin-mcp-server](https://glama.ai/mcp/servers/Tivrin/tivrin-mcp-server)
 - **Support**: [support@tivrin.com](mailto:support@tivrin.com) · **Engineering**: [team@tivrin.com](mailto:team@tivrin.com)
 - **Tivrin Open-Source Ecosystem**: [AI & ML Jobs 2026](https://github.com/tivrin/ai-ml-engineering-jobs-2026) · [Global Remote & UAE/GCC Jobs 2026](https://github.com/tivrin/global-remote-jobs-2026) · [Tech & Finance Internships 2026](https://github.com/tivrin/tech-internships-2026) · [Gulf & Dubai Jobs 2026](https://github.com/tivrin/gulf-uae-dubai-jobs-2026) · [Finance, Audit & Consulting Jobs 2026](https://github.com/tivrin/finance-ca-consulting-jobs-2026) · [India Fresher & Off-Campus Jobs 2026](https://github.com/tivrin/india-fresher-off-campus-jobs-2026) · [Global Salary Benchmarks 2026](https://github.com/tivrin/global-salary-benchmarks-2026) · [Awesome AI Job Search](https://github.com/tivrin/awesome-ai-job-search)
