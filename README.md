@@ -19,6 +19,7 @@ Official [Model Context Protocol (MCP)](https://modelcontextprotocol.io) server,
   <a href="https://github.com/tivrin/tivrin-mcp-server/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/tivrin/tivrin-mcp-server/ci.yml?label=E2E%20Verified&style=for-the-badge" alt="CI Status" /></a>
   <a href="https://tivrin.com/connector"><img src="https://img.shields.io/badge/Transport-Streamable_HTTP-111111?style=for-the-badge&logoColor=FACC15" alt="Streamable HTTP" /></a>
   <a href="https://tivrin.com/.well-known/mcp/server-card.json"><img src="https://img.shields.io/badge/MCP-v1.3.0-111111?style=for-the-badge&color=FACC15" alt="MCP v1.3.0" /></a>
+  <a href="https://glama.ai/mcp/servers/Tivrin/tivrin-mcp-server"><img src="https://glama.ai/mcp/servers/Tivrin/tivrin-mcp-server/badges/score.svg" height="28" alt="Tivrin MCP Server on Glama" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-16a34a?style=for-the-badge" alt="MIT License" /></a>
 </p>
 
@@ -258,9 +259,21 @@ Tivrin publishes standard discovery manifests for AI assistants, registries, and
 
 ---
 
+## Try it on Glama
+
+[![Tivrin/tivrin-mcp-server MCP server](https://glama.ai/mcp/servers/Tivrin/tivrin-mcp-server/badges/score.svg)](https://glama.ai/mcp/servers/Tivrin/tivrin-mcp-server)
+
+Visit the [Tivrin MCP Server listing on Glama](https://glama.ai/mcp/servers/Tivrin/tivrin-mcp-server) to:
+
+- browse all 7 public tools and inspect the quality score
+- test the server online using [MCP Inspector](https://glama.ai/mcp/inspector)
+
+---
+
 ## Support & Community
 
 - **Documentation**: [tivrin.com/connector](https://tivrin.com/connector)
+- **Glama Listing**: [glama.ai/mcp/servers/Tivrin/tivrin-mcp-server](https://glama.ai/mcp/servers/Tivrin/tivrin-mcp-server)
 - **Support**: [support@tivrin.com](mailto:support@tivrin.com) · **Engineering**: [team@tivrin.com](mailto:team@tivrin.com)
 - **Tivrin Open-Source Ecosystem**: [AI & ML Jobs 2026](https://github.com/tivrin/ai-ml-engineering-jobs-2026) · [Global Remote & UAE/GCC Jobs 2026](https://github.com/tivrin/global-remote-jobs-2026) · [Tech & Finance Internships 2026](https://github.com/tivrin/tech-internships-2026) · [Gulf & Dubai Jobs 2026](https://github.com/tivrin/gulf-uae-dubai-jobs-2026) · [Finance, Audit & Consulting Jobs 2026](https://github.com/tivrin/finance-ca-consulting-jobs-2026) · [India Fresher & Off-Campus Jobs 2026](https://github.com/tivrin/india-fresher-off-campus-jobs-2026) · [Global Salary Benchmarks 2026](https://github.com/tivrin/global-salary-benchmarks-2026) · [Awesome AI Job Search](https://github.com/tivrin/awesome-ai-job-search)
 
