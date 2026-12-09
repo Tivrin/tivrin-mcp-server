@@ -16,7 +16,7 @@
 Official [Model Context Protocol (MCP)](https://modelcontextprotocol.io) server, `tivrin-mcp` CLI, and developer integration suite for [**Tivrin: AI Job Search & Hiring**](https://tivrin.com) — connect **Claude, ChatGPT, Cursor, Windsurf, VS Code Copilot, Cline, Zed, and Gemini CLI** directly to **500,000+ open roles across 34,000+ employers in 28+ international markets** (Global Remote, US, UK, Europe, UAE/GCC, Singapore, APAC & India), live stated-pay benchmarks, candidate demand previews, 11-minute zero-PII blind shortlists, 20-second job brief drafting, resume fit scoring, and hiring workflows.
 
 <p>
-  <a href="https://github.com/tivrin/tivrin-mcp-server/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/tivrin/tivrin-mcp-server/ci.yml?label=E2E%20Verified&style=for-the-badge" alt="CI Status" /></a>
+  <a href="https://github.com/Tivrin/tivrin-mcp-server/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/tivrin/tivrin-mcp-server/ci.yml?label=E2E%20Verified&style=for-the-badge" alt="CI Status" /></a>
   <a href="https://tivrin.com/connector"><img src="https://img.shields.io/badge/Transport-Streamable_HTTP-111111?style=for-the-badge&logoColor=FACC15" alt="Streamable HTTP" /></a>
   <a href="https://tivrin.com/.well-known/mcp/server-card.json"><img src="https://img.shields.io/badge/MCP-v1.3.1-111111?style=for-the-badge&color=FACC15" alt="MCP v1.3.1" /></a>
   <a href="https://glama.ai/mcp/servers/Tivrin/tivrin-mcp-server"><img src="https://glama.ai/mcp/servers/Tivrin/tivrin-mcp-server/badges/score.svg" height="28" alt="Tivrin MCP Server on Glama" /></a>
@@ -29,6 +29,11 @@ Official [Model Context Protocol (MCP)](https://modelcontextprotocol.io) server,
   <a href="https://tivrin.com/connector">Connector Docs</a> ·
   <a href="https://tivrin.com/extension">Browser Extension</a> ·
   <a href="https://tivrin.com/download">Download Apps</a> ·
+  <a href="https://tivrin.com/tools/visa-checker">Visa Checker</a> ·
+  <a href="https://tivrin.com/tools/jd-match">JD Match</a> ·
+  <a href="https://tivrin.com/tools/offer-compare">Offer Compare</a> ·
+  <a href="https://tivrin.com/tools/resume-score">Resume Score</a> ·
+  <a href="https://tivrin.com/feeds/generic-remote.xml">100%-Remote Feed (10,700+)</a> ·
   <a href="https://tivrin.com/reports/hiring-pulse-2026">2026 Hiring Pulse</a> ·
   <a href="https://t.me/tivrinjobs">Telegram</a>
 </p>
@@ -221,7 +226,9 @@ npx tivrin-mcp search "AI Engineer" --country REMOTE --limit 5
 npx tivrin-mcp salary software --country US
 npx tivrin-mcp demand "Backend Engineer" --country US --skills "TypeScript, PostgreSQL"
 
-# Start stdio-to-Streamable-HTTP bridge directly
+# Run directly from GitHub via npx (zero npm setup required)
+npx -y github:Tivrin/tivrin-mcp-server doctor
+npx -y github:Tivrin/tivrin-mcp-server
 npx tivrin-mcp
 npx tivrin-mcp --url https://tivrin.com/mcp --token "$TIVRIN_ACCESS_TOKEN"
 ```
@@ -280,7 +287,7 @@ Visit the [Tivrin MCP Server listing on Glama](https://glama.ai/mcp/servers/Tivr
 - **Apps & Extension**: [tivrin.com/download](https://tivrin.com/download) · [Chrome, Edge, Firefox & Opera Extension](https://tivrin.com/extension) · [iOS App](https://apps.apple.com/in/app/id6831881624) · [Android App](https://play.google.com/store/apps/details?id=com.highlisted.app)
 - **Glama Listing**: [glama.ai/mcp/servers/Tivrin/tivrin-mcp-server](https://glama.ai/mcp/servers/Tivrin/tivrin-mcp-server)
 - **Support**: [support@tivrin.com](mailto:support@tivrin.com) · **Engineering**: [team@tivrin.com](mailto:team@tivrin.com)
-- **Tivrin Open-Source Ecosystem**: [AI & ML Jobs 2026](https://github.com/tivrin/ai-ml-engineering-jobs-2026) · [Global Remote & UAE/GCC Jobs 2026](https://github.com/tivrin/global-remote-jobs-2026) · [Tech & Finance Internships 2026](https://github.com/tivrin/tech-internships-2026) · [Gulf & Dubai Jobs 2026](https://github.com/tivrin/gulf-uae-dubai-jobs-2026) · [Finance, Audit & Consulting Jobs 2026](https://github.com/tivrin/finance-ca-consulting-jobs-2026) · [India Fresher & Off-Campus Jobs 2026](https://github.com/tivrin/india-fresher-off-campus-jobs-2026) · [Global Salary Benchmarks 2026](https://github.com/tivrin/global-salary-benchmarks-2026) · [Awesome AI Job Search](https://github.com/tivrin/awesome-ai-job-search)
+- **Tivrin Open-Source Ecosystem**: [AI & ML Jobs 2026](https://github.com/Tivrin/ai-ml-engineering-jobs-2026) · [Global Remote & UAE/GCC Jobs 2026](https://github.com/Tivrin/global-remote-jobs-2026) · [Tech & Finance Internships 2026](https://github.com/Tivrin/tech-internships-2026) · [Gulf & Dubai Jobs 2026](https://github.com/Tivrin/gulf-uae-dubai-jobs-2026) · [Finance, Audit & Consulting Jobs 2026](https://github.com/Tivrin/finance-ca-consulting-jobs-2026) · [India Fresher & Off-Campus Jobs 2026](https://github.com/Tivrin/india-fresher-off-campus-jobs-2026) · [Global Salary Benchmarks 2026](https://github.com/Tivrin/global-salary-benchmarks-2026) · [Awesome AI Job Search](https://github.com/Tivrin/awesome-ai-job-search)
 
 ## License
 
