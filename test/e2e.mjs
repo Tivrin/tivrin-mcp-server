@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * End-to-end verification suite for tivrin-mcp (v1.3.1):
+ * End-to-end verification suite for tivrin-mcp (v1.3.2):
  * 1. Validates server.json against official MCP Registry constraints.
  * 2. Tests CLI subcommands: init (all 8 clients), doctor (9 tools), search, salary, demand.
  * 3. Spawns bin/tivrin-mcp.mjs over stdio and verifies live JSON-RPC calls across all
@@ -79,7 +79,7 @@ function testCliLiveCommands() {
   const docOut = execFileSync(process.execPath, [BIN, "doctor"], { encoding: "utf8" });
   const doc = JSON.parse(docOut);
   assert.equal(doc.ok, true, "tivrin-mcp doctor must pass");
-  assert.equal(doc.version, "1.3.1", "doctor version must match 1.3.1");
+  assert.equal(doc.version, "1.3.2", "doctor version must match 1.3.2");
   const toolsCheck = doc.checks.find((c) => c.check === "Public Tools Discovery");
   assert.ok(toolsCheck && toolsCheck.tools.length >= 9, "doctor must verify >= 9 public tools");
   console.log(`PASS: tivrin-mcp doctor -> ${doc.checks.length} live checks green (${toolsCheck.tools.length} public tools)`);
@@ -154,7 +154,7 @@ async function testStdioProxy() {
     const init = await request(1, "initialize", {
       protocolVersion: "2025-03-26",
       capabilities: {},
-      clientInfo: { name: "tivrin-e2e-test", version: "1.3.1" },
+      clientInfo: { name: "tivrin-e2e-test", version: "1.3.2" },
     });
     assert.equal(init.result?.serverInfo?.name, "tivrin");
     assert.ok(init.result?.protocolVersion);

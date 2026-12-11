@@ -1,5 +1,5 @@
 <div align="center">
-[![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/tivrin/tivrin-mcp-server)
+<a href="https://mcpservers.org/servers/tivrin/tivrin-mcp-server"><img src="https://mcpservers.org/badge.svg" alt="Listed on mcpservers.org"></a>
 
 <a href="https://tivrin.com/go/github">
   <picture>
@@ -18,7 +18,7 @@ Official [Model Context Protocol (MCP)](https://modelcontextprotocol.io) server,
 <p>
   <a href="https://github.com/Tivrin/tivrin-mcp-server/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/tivrin/tivrin-mcp-server/ci.yml?label=E2E%20Verified&style=for-the-badge" alt="CI Status" /></a>
   <a href="https://tivrin.com/connector"><img src="https://img.shields.io/badge/Transport-Streamable_HTTP-111111?style=for-the-badge&logoColor=FACC15" alt="Streamable HTTP" /></a>
-  <a href="https://tivrin.com/.well-known/mcp/server-card.json"><img src="https://img.shields.io/badge/MCP-v1.3.1-111111?style=for-the-badge&color=FACC15" alt="MCP v1.3.1" /></a>
+  <a href="https://tivrin.com/.well-known/mcp/server-card.json"><img src="https://img.shields.io/badge/MCP-v1.3.2-111111?style=for-the-badge&color=FACC15" alt="MCP v1.3.2" /></a>
   <a href="https://glama.ai/mcp/servers/Tivrin/tivrin-mcp-server"><img src="https://glama.ai/mcp/servers/Tivrin/tivrin-mcp-server/badges/score.svg" height="28" alt="Tivrin MCP Server on Glama" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-16a34a?style=for-the-badge" alt="MIT License" /></a>
 </p>

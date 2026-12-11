@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * tivrin-mcp v1.3.1 — Official Tivrin MCP CLI, stdio-to-Streamable-HTTP bridge,
+ * tivrin-mcp v1.3.2 — Official Tivrin MCP CLI, stdio-to-Streamable-HTTP bridge,
  * and 1-command client configurator for Claude Desktop, Cursor, Windsurf,
  * VS Code, Cline, Zed, Claude Code, and Gemini CLI.
  *
@@ -21,7 +21,7 @@ import os from "node:os";
 import path from "node:path";
 import readline from "node:readline";
 
-const VERSION = "1.3.1";
+const VERSION = "1.3.2";
 const DEFAULT_PUBLIC_URL = "https://tivrin.com/mcp/public";
 const DEFAULT_AUTH_URL = "https://tivrin.com/mcp";
 const SERVER_CARD_URL = "https://tivrin.com/.well-known/mcp/server-card.json";
@@ -259,55 +259,70 @@ async function callPublicTool(name, args) {
   return data?.result?.structuredContent || data?.result;
 }
 
+async function doctorFetch(url, init) {
+  // Retry once on a network error or timeout so a slow first connect does not fail the check.
+  let lastErr;
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    try {
+      return { res: await fetch(url, { ...init, signal: AbortSignal.timeout(20000) }) };
+    } catch (err) {
+      lastErr = err;
+    }
+  }
+  const reason = lastErr?.name === "TimeoutError" ? "timed out after 20 s (tried twice)" : String(lastErr?.cause?.code || lastErr?.message || lastErr);
+  return { error: `Could not reach ${new URL(url).host}: ${reason}. Check your internet connection or try again in a minute.` };
+}
+
 async function handleDoctor() {
   const checks = [];
+  const ua = { "User-Agent": `tivrin-mcp/${VERSION}` };
+  const rpcHeaders = { "Content-Type": "application/json", Accept: "application/json, text/event-stream", ...ua };
+
   const t0 = Date.now();
-  const cardRes = await fetch(SERVER_CARD_URL, { headers: { "User-Agent": `tivrin-mcp/${VERSION}` }, signal: AbortSignal.timeout(15000) });
-  const cardOk = cardRes.ok;
-  const cardJson = cardOk ? await cardRes.json().catch(() => null) : null;
+  const card = await doctorFetch(SERVER_CARD_URL, { headers: ua });
+  const cardJson = card.res?.ok ? await card.res.json().catch(() => null) : null;
   checks.push({
     check: "MCP Server Card",
     url: SERVER_CARD_URL,
-    ok: cardOk && Boolean(cardJson),
-    status: cardRes.status,
+    ok: Boolean(card.res?.ok && cardJson),
+    ...(card.error ? { error: card.error } : { status: card.res.status }),
     ms: Date.now() - t0,
   });
 
   const t1 = Date.now();
-  const initRes = await fetch(DEFAULT_PUBLIC_URL, {
+  const init = await doctorFetch(DEFAULT_PUBLIC_URL, {
     method: "POST",
-    headers: { "Content-Type": "application/json", Accept: "application/json, text/event-stream", "User-Agent": `tivrin-mcp/${VERSION}` },
+    headers: rpcHeaders,
     body: JSON.stringify({
       jsonrpc: "2.0",
       id: 1,
       method: "initialize",
       params: { protocolVersion: "2025-03-26", capabilities: {}, clientInfo: { name: "tivrin-mcp-doctor", version: VERSION } },
     }),
-    signal: AbortSignal.timeout(15000),
   });
-  const initJson = initRes.ok ? await initRes.json().catch(() => null) : null;
+  const initJson = init.res?.ok ? await init.res.json().catch(() => null) : null;
   checks.push({
     check: "Public Streamable HTTP MCP",
     url: DEFAULT_PUBLIC_URL,
-    ok: initRes.ok && initJson?.result?.serverInfo?.name === "tivrin",
-    status: initRes.status,
+    ok: Boolean(init.res?.ok && initJson?.result?.serverInfo?.name === "tivrin"),
+    ...(init.error ? { error: init.error } : { status: init.res.status }),
     server: initJson?.result?.serverInfo || null,
     ms: Date.now() - t1,
   });
 
   const t2 = Date.now();
-  const toolsRes = await fetch(DEFAULT_PUBLIC_URL, {
+  const list = await doctorFetch(DEFAULT_PUBLIC_URL, {
     method: "POST",
-    headers: { "Content-Type": "application/json", Accept: "application/json, text/event-stream", "User-Agent": `tivrin-mcp/${VERSION}` },
+    headers: rpcHeaders,
     body: JSON.stringify({ jsonrpc: "2.0", id: 2, method: "tools/list", params: {} }),
-    signal: AbortSignal.timeout(15000),
   });
-  const toolsJson = toolsRes.ok ? await toolsRes.json().catch(() => null) : null;
+  const toolsJson = list.res?.ok ? await list.res.json().catch(() => null) : null;
   const tools = (toolsJson?.result?.tools || []).map((t) => t.name);
   const missingTools = EXPECTED_PUBLIC_TOOLS.filter((name) => !tools.includes(name));
   checks.push({
     check: "Public Tools Discovery",
     ok: tools.length >= 9 && missingTools.length === 0,
+    ...(list.error ? { error: list.error } : {}),
     tools,
     ...(missingTools.length ? { missingTools } : {}),
     ms: Date.now() - t2,
@@ -315,6 +330,7 @@ async function handleDoctor() {
 
   const allOk = checks.every((c) => c.ok);
   process.stdout.write(JSON.stringify({ ok: allOk, version: VERSION, checks }, null, 2) + "\n");
+  if (!allOk) process.stderr.write("tivrin-mcp doctor: some checks failed (see \"error\" above). Nothing is wrong with your install; retry in a minute.\n");
   process.exit(allOk ? 0 : 1);
 }
 
