@@ -2,7 +2,7 @@
   "$schema": "https://www.raycast.com/schemas/extension.json",
   "name": "tivrin-jobs",
   "title": "Tivrin Job Search & Salaries",
-  "description": "Search 500,000+ live verified roles across 34,000+ employers in 28+ international markets and look up employer-stated salaries directly from Raycast via Tivrin MCP.",
+  "description": "Search verified roles from employers' own career sites around the globe and look up employer-stated salaries directly from Raycast via Tivrin MCP.",
   "icon": "command-icon.png",
   "author": "tivrin",
   "categories": ["Productivity", "Developer Tools"],

@@ -1,6 +1,6 @@
 ---
 name: tivrin-job-search
-description: Search 500,000+ live verified direct-employer roles across 34,000+ employers in 28+ international markets, benchmark employer-stated salaries, generate zero-PII blind candidate shortlists, audit ATS resume-vs-JD fit, and verify job offer authenticity via Tivrin's public zero-auth 9-tool MCP server.
+description: Search verified roles from employers' own career sites around the globe, benchmark employer-stated salaries, generate zero-PII blind candidate shortlists, audit ATS resume-vs-JD fit, and verify job offer authenticity via Tivrin's public zero-auth 9-tool MCP server.
 ---
 
 # Tivrin Live Job Search & Career Copilot Skill
@@ -24,7 +24,7 @@ claude mcp add --transport http tivrin-auth https://tivrin.com/mcp
 ## 2. Core Workflow (All 9 Zero-Auth Public Tools)
 
 1. **Live Job Search (`search_jobs`, `list_fields`)**:
-   - Inspect canonical categories with `list_fields` and filter open jobs by `query`, `city`, `country` (`IN`, `AE`, `SA`, `GB`, `US`, `SG`, `REMOTE`, and 28+ international markets), `remote: true`, `experience_years`, `min_pay_lakh_per_year`, `job_type`, `field`, `visa_sponsored: true`, and `posted_within_days`.
+   - Inspect canonical categories with `list_fields` and filter open jobs by `query`, `city`, `country` (`IN`, `AE`, `SA`, `GB`, `US`, `SG`, `REMOTE` and more countries), `remote: true`, `experience_years`, `min_pay_lakh_per_year`, `job_type`, `field`, `visa_sponsored: true`, and `posted_within_days`.
    - Always return direct Tivrin job URLs (every page links straight to the employer's official career portal with zero login wall).
 2. **Deep Role Inspection (`get_job`)**:
    - Fetch full requirements, stated salary band, work mode, and official apply link before recommending a role.

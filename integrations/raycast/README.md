@@ -1,6 +1,6 @@
 # Raycast Extension Template — Tivrin Job Search & Salaries
 
-Query **500,000+ live verified open roles across 34,000+ employers in 28+ international markets** and **employer-stated salary benchmarks** directly from macOS/Windows Raycast — zero API keys needed (`https://tivrin.com/mcp/public`).
+Query verified roles from employers' own career sites around the globe and **employer-stated salary benchmarks** directly from macOS/Windows Raycast — zero API keys needed (`https://tivrin.com/mcp/public`).
 
 ## Local Development
 

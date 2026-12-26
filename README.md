@@ -11,9 +11,9 @@
 
 # Tivrin MCP Server
 
-**Apply to any job in 1 click. Never fill out a career portal again.**
+**Upload your CV once. Apply in one click.**
 
-Official [Model Context Protocol (MCP)](https://modelcontextprotocol.io) server, `tivrin-mcp` CLI, and developer integration suite for [**Tivrin: AI Job Search & Hiring**](https://tivrin.com) — connect **Claude, ChatGPT, Cursor, Windsurf, VS Code Copilot, Cline, Zed, and Gemini CLI** directly to **500,000+ open roles across 34,000+ employers in 28+ international markets** (Global Remote, US, UK, Europe, UAE/GCC, Singapore, APAC & India), live stated-pay benchmarks, candidate demand previews, 11-minute zero-PII blind shortlists, 20-second job brief drafting, resume fit scoring, and hiring workflows.
+Official [Model Context Protocol (MCP)](https://modelcontextprotocol.io) server, `tivrin-mcp` CLI, and developer integration suite for [**Tivrin: AI Job Search & Hiring**](https://tivrin.com) — connect **Claude, ChatGPT, Cursor, Windsurf, VS Code Copilot, Cline, Zed, and Gemini CLI** directly to verified roles from employers' own career sites around the globe (Global Remote, US, UK, Europe, UAE/GCC, Singapore, APAC & India), live stated-pay benchmarks, candidate demand previews, 11-minute zero-PII blind shortlists, 20-second job brief drafting, resume fit scoring, and hiring workflows.
 
 <p>
   <a href="https://github.com/Tivrin/tivrin-mcp-server/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/tivrin/tivrin-mcp-server/ci.yml?label=E2E%20Verified&style=for-the-badge" alt="CI Status" /></a>
@@ -33,7 +33,7 @@ Official [Model Context Protocol (MCP)](https://modelcontextprotocol.io) server,
   <a href="https://tivrin.com/tools/jd-match">JD Match</a> ·
   <a href="https://tivrin.com/tools/offer-compare">Offer Compare</a> ·
   <a href="https://tivrin.com/tools/resume-score">Resume Score</a> ·
-  <a href="https://tivrin.com/feeds/generic-remote.xml">100%-Remote Feed (10,700+)</a> ·
+  <a href="https://tivrin.com/feeds/generic-remote.xml">100%-Remote Feed</a> ·
   <a href="https://tivrin.com/reports/hiring-pulse-2026">2026 Hiring Pulse</a> ·
   <a href="https://t.me/tivrinjobs">Telegram</a>
 </p>
@@ -49,7 +49,7 @@ Tivrin runs a stateless, production **Streamable HTTP** MCP server supporting pr
 | Endpoint | URL | Auth | Best For |
 | :--- | :--- | :--- | :--- |
 | **Full Personal & Recruiter MCP** | `https://tivrin.com/mcp` | OAuth 2.1 + PKCE (`S256`) | Personalized resume matches, fit % & shortlist signals, grounded cover letters, outreach notes, saved jobs, 1-click Chrome Copilot queue, application tracker, and recruiter hiring workflows. |
-| **Instant Public MCP** | `https://tivrin.com/mcp/public` | None required (optional OAuth upgrade) | Immediate read-only access to **9 live zero-auth public tools**: job search across India, Remote Worldwide, UAE/GCC & 28+ international markets, job details, field counts, stated-pay benchmarks, verified candidate demand previews, 20-second job post drafting, and strictly zero-PII blind candidate shortlists with 72h share links. |
+| **Instant Public MCP** | `https://tivrin.com/mcp/public` | None required (optional OAuth upgrade) | Immediate read-only access to **9 live zero-auth public tools**: job search across India, Remote Worldwide, UAE/GCC & more countries, job details, field counts, stated-pay benchmarks, verified candidate demand previews, 20-second job post drafting, and strictly zero-PII blind candidate shortlists with 72h share links. |
 | **OJCP Job Agent Endpoint** | `https://tivrin.com/mcp?ojcp=1` | Optional | Open Job Context Protocol (`/.well-known/ojcp.json`) integrations. |
 
 ---
@@ -160,7 +160,7 @@ Verified live against `tools/list` on `https://tivrin.com/mcp/public`:
 
 | Tool | Description | Key Parameters |
 | :--- | :--- | :--- |
-| **`search_jobs`** | Search live open jobs across India, Remote Worldwide, UAE/GCC, US, UK, Europe, Singapore & 28+ international markets. Deduplicates cross-postings and returns verified Tivrin apply links. | `query`, `city`, `country` (`IN`, `REMOTE`, `AE`, `SA`, `GB`, `US`, `SG`, `CA`, `AU`, `DE`, `ABROAD`), `remote`, `experience_years`, `min_pay_lakh_per_year`, `job_type` (`Full-time`, `Internship`, `Part-time`, `Contract`, `Apprenticeship`), `field`, `posted_within_days`, `visa_sponsored`, `apply_on_tivrin`, `currency`, `limit`, `offset` |
+| **`search_jobs`** | Search live open jobs across India, Remote Worldwide, UAE/GCC, US, UK, Europe, Singapore & more countries. Deduplicates cross-postings and returns verified Tivrin apply links. | `query`, `city`, `country` (`IN`, `REMOTE`, `AE`, `SA`, `GB`, `US`, `SG`, `CA`, `AU`, `DE`, `ABROAD`), `remote`, `experience_years`, `min_pay_lakh_per_year`, `job_type` (`Full-time`, `Internship`, `Part-time`, `Contract`, `Apprenticeship`), `field`, `posted_within_days`, `visa_sponsored`, `apply_on_tivrin`, `currency`, `limit`, `offset` |
 | **`get_job`** | Retrieve complete details for a single open job: responsibilities, must-haves, nice-to-haves, education, stated pay, employer profile, and direct apply destination. | `job_id` *(required)* |
 | **`list_fields`** | List all 32 job fields on Tivrin (software, data science, data analytics, devops, finance, accounting, product, design, mechanical, nursing, operations, and more) with live open counts and filter IDs. | `query` *(optional)* |
 | **`salary_for_role`** | Stated full-time pay median and 25th–75th percentile from live employer postings in each market's native currency (capped at 3 postings per employer for balanced medians). | `role` *(required)*, `city`, `experience_years`, `country`, `visa_sponsored`, `currency` |
@@ -238,7 +238,7 @@ npx tivrin-mcp --url https://tivrin.com/mcp --token "$TIVRIN_ACCESS_TOKEN"
 | Integration | Path | Description |
 | :--- | :--- | :--- |
 | **n8n Workflow** | [`integrations/n8n/tivrin-daily-job-alerts-workflow.json`](integrations/n8n/tivrin-daily-job-alerts-workflow.json) | Importable n8n workflow fetching daily verified jobs from Tivrin MCP into Slack, Discord, or Telegram. |
-| **Raycast Extension** | [`integrations/raycast/`](integrations/raycast/README.md) | Live Raycast commands for searching 500,000+ open roles across 34,000+ employers and checking stated salary benchmarks. |
+| **Raycast Extension** | [`integrations/raycast/`](integrations/raycast/README.md) | Live Raycast commands for searching verified roles from employers' own career sites and checking stated salary benchmarks. |
 | **VS Code Copilot** | [`integrations/vscode/`](integrations/vscode/README.md) | Drop-in `.vscode/mcp.json` configuration for GitHub Copilot Agent Mode. |
 | **Slack & Discord Alert Bot** | [`integrations/slack-discord-bot/`](integrations/slack-discord-bot/README.md) | Zero-dependency Node 20+ webhook bot + GitHub Actions workflow (`node bot.mjs --dry-run`). |
 
